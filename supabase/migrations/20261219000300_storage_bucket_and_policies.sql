@@ -32,6 +32,7 @@ on conflict (id) do update
 -- first folder in the object path, which must equal the caller's user id.
 -- No UPDATE policy: files are replaced by uploading a new one, never overwritten.
 
+drop policy if exists "memories bucket: read own files" on storage.objects;
 create policy "memories bucket: read own files"
   on storage.objects for select to authenticated
   using (
@@ -39,6 +40,7 @@ create policy "memories bucket: read own files"
     and (storage.foldername(name))[1] = (select auth.uid())::text
   );
 
+drop policy if exists "memories bucket: upload to own folder" on storage.objects;
 create policy "memories bucket: upload to own folder"
   on storage.objects for insert to authenticated
   with check (
@@ -46,9 +48,11 @@ create policy "memories bucket: upload to own folder"
     and (storage.foldername(name))[1] = (select auth.uid())::text
   );
 
+drop policy if exists "memories bucket: delete own files" on storage.objects;
 create policy "memories bucket: delete own files"
   on storage.objects for delete to authenticated
   using (
     bucket_id = 'memories'
     and (storage.foldername(name))[1] = (select auth.uid())::text
   );
+
