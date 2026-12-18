@@ -1,0 +1,28 @@
+/*
+  TEMPORARY design tokens.
+  These are placeholders so the scaffold looks decent — NOT an approved brand.
+  Ben: when the Figma direction is ready, change the values here (colors, fonts)
+  and the whole app updates. Component files use these names, not raw hex codes.
+*/
+@theme {
+  /* Fonts (loaded in index.html) */
+  --font-display: "Newsreader", Georgia, serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+
+  /* Surfaces and text */
+  --color-paper: #f2eee8;
+  --color-paper-deep: #e6dfd3;
+  --color-card: #fbf9f5;
+  --color-line: #d9d1c4;
+  --color-ink: #2f2a3b;
+  --color-ink-soft: #6b6577;
+  --color-danger: #a8332b;
+
+  /* One color per section (soft = background tint, plain = text/accents) */
+  --color-family: #964453;
+  --color-family-soft: #f1dcdd;
+  --color-friends: #8a6208;
+  --color-friends-soft: #f3e6c4;
+  --color-me: #35695e;
+  --color-me-soft: #d9e8e2;
+}
